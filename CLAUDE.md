@@ -109,7 +109,7 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - F4: la app se pone al día sola, nunca con un formulario a medias. F5: alto de las listas sobre la barra de abajo.
 
 ## Pendiente
-- **Paso 2, publicar con el «sí» de Carlos, en este orden:** aplicar `2026-12-24-rutas-manifiesto.sql`, desplegar `subir-logo-rutas`, fusionar el PR. De Carlos, a mano: CNAME `rutas` → `carloswxht.github.io` en DonDominio, GitHub Pages (rama `main`, dominio propio y HTTPS) y `https://rutas.autonomialab.es/**` en las Redirect URLs de Supabase.
+- **Paso 2, falta de Carlos, a mano y guiado:** CNAME `rutas` → `carloswxht.github.io` en DonDominio, GitHub Pages (rama `main`, dominio propio y HTTPS) y `https://rutas.autonomialab.es/**` en las Redirect URLs de Supabase. Después: dar de alta la primera empresa en `/plataforma/` y probar correos y logo de verdad, en Android y en iPhone.
 - Al buscar direcciones en el mapa (paso 4): si cambia la dirección de un sitio, su punto se borra y hay que volver a buscarlo.
 - Fase 1 aprobada (Carlos, 24 dic 2026: «Sí»), por pasos, cada uno con su «sí»: 1) base, 2) entrar y ajustes, 3) viajes y conductor, 4) mapa, 5) prueba con 1, 10, 50 y 100 furgonetas.
 - Antes del paso 4: confirmar precios y condiciones de Google Maps para España (sobre todo qué datos deja guardar) y poner el tope.
@@ -124,4 +124,4 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - Ninguno todavía.
 
 ## Dónde lo dejamos (24 dic 2026)
-- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Fase 1 aprobada. Paso 1 (la base) aplicado y fusionado. Paso 2 (entrar, ajustes, logo y plataforma) hecho y probado en local; espera su «sí» para publicarlo.
+- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Fase 1 aprobada. Paso 1 (la base) aplicado y fusionado. Paso 2 (entrar, ajustes, logo y plataforma) aplicado en la base, con `subir-logo-rutas` desplegada y el código en `main` (PR 4). Falta que Carlos encienda la dirección para poder abrirla.
