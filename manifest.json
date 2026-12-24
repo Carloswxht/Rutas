@@ -1,0 +1,5 @@
+{ "name": "Rutas", "short_name": "Rutas", "description": "Vea dónde va cada furgoneta y ahórrese viajes.", "lang": "es", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#f4f6f6", "theme_color": "#163a40", "icons": [
+    { "src": "icons/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }
