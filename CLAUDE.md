@@ -48,7 +48,7 @@ Comprobado el 24 dic 2026 en `autonomialab-db`, solo leyendo: no hay carpeta `ru
 ## Roles
 Dueño · Encargado (puede haber varios a la vez) · Conductor (solo lo suyo) · Obra (solo pide y ve sus pedidos).
 
-## Qué guardará (carpeta `rutas`, todo con `negocio_id`; nada creado aún)
+## Qué guarda (carpeta `rutas`, todo con `negocio_id`; escrito y probado en local, sin aplicar aún en Supabase)
 | Tabla | Contenido |
 |---|---|
 | `ajustes_rutas` | Nombre, color, logo, límite de «de paso», opciones encendidas |
@@ -58,7 +58,9 @@ Dueño · Encargado (puede haber varios a la vez) · Conductor (solo lo suyo) ·
 | `sitios_rutas` | Almacén, obras y proveedores: dirección y punto en el mapa |
 | `encargos_rutas` | Qué se pide, para dónde y cuándo, quién lo pidió y si es por material que faltaba |
 | `paradas_rutas` | Encargo, furgoneta, orden, hora prevista, salida, entrega o «no he podido», foto, y si se aprovechó un viaje |
-| `historial_rutas` | Quién cambió qué y cuándo |
+| `historial_rutas` | Quién cambió qué y cuándo (lo apunta la base sola; nunca el número de teléfono) |
+| `marcas_rutas` | Cada pulsación del conductor, con su clave, para no apuntarla dos veces si se reenvía |
+| `errores_rutas` | Fallos de la app, sin datos personales (bases v22, punto 5) |
 
 - Nada se borra: se archiva, se anula o se da de baja.
 - No guarda la posición de la furgoneta, precios ni datos de salud.
@@ -70,6 +72,14 @@ Dueño · Encargado (puede haber varios a la vez) · Conductor (solo lo suyo) ·
 - **Sin GPS:** los sitios y el camino son reales; la furgoneta se dibuja con «Posición aproximada», según la hora de «Salgo».
 - **Sin IA al empezar.** «De paso» son cuentas.
 - **De 1 a 100 furgonetas:** la misma app, sin tope en el código. Con muchas se agrupan y se filtran; el número manda, porque no hay 100 colores distintos. «De paso» descarta primero las lejanas y consulta el mapa solo para las cercanas. Se prueba con 1, 10, 50 y 100 antes de decir que las admite.
+
+## La base (paso 1): `datos/cambios/2026-12-24-rutas-base.sql`
+- **Permisos:** `ver_viajes`, `programar`, `mis_paradas`, `gestionar`. Encargado = los dos primeros; Conductor = `mis_paradas`; el dueño, todos. El rol Obra llega en la fase 3.
+- **Dos encargados a la vez:** cada parada lleva `version` y cada furgoneta una `huella` de lo que le queda. Si otro lo cambió antes, la base contesta `CAMBIADO_POR_OTRO` y no pisa nada: la app recarga y lo enseña.
+- **Conductor sin señal:** `marcar_parada_rutas` recibe una clave por pulsación y la hora del móvil. Repetida o tarde no da error: contesta `{ok, codigo, estado}` y la app la quita de su cola. Solo con `REINTENTAR` o sin conexión se manda otra vez.
+- «No he podido» deja el encargo vivo: `reprogramar_viaje_rutas` le pone otra parada. Lo empezado no se cambia (`YA_EMPEZADA`). Lo que quedó sin hacer otros días sale en `atrasadas`.
+- **Logo:** solo se admite un archivo de la carpeta de esa empresa en `logos-rutas`. Falta la Edge Function `subir-logo-rutas` (paso 2), que pregunta a `logo_permiso_rutas`.
+- **Pruebas:** `bash pruebas/base.sh` (Postgres local vacío; nunca en Supabase). GitHub las pasa en cada PR con Postgres 17 (`comprobar.yml`).
 
 ## Fases (cada una con el «sí» de Carlos)
 1. Viajes, conductores, mapa y varios encargados a la vez. También `marca_publica_rutas`, `marca_correo_rutas`, `es_dueno_rutas`, logo subido por el dueño, `/plataforma/` y pruebas con dos empresas.
@@ -90,6 +100,7 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - F4: la app se pone al día sola, nunca con un formulario a medias. F5: alto de las listas sobre la barra de abajo.
 
 ## Pendiente
+- **Paso 1: aplicar la base en Supabase con el «sí» de Carlos** (y comprobar la huella md5 de las funciones contra la copia probada); después, fusionar su PR.
 - Fase 1 aprobada (Carlos, 24 dic 2026: «Sí»), por pasos, cada uno con su «sí»: 1) base, 2) entrar y ajustes, 3) viajes y conductor, 4) mapa, 5) prueba con 1, 10, 50 y 100 furgonetas.
 - Antes del paso 4: confirmar precios y condiciones de Google Maps para España (sobre todo qué datos deja guardar) y poner el tope.
 - Mirar el registro de marcas y `rutas` en DonDominio.
@@ -103,4 +114,4 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - Ninguno todavía.
 
 ## Dónde lo dejamos (24 dic 2026)
-- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Fase 1 aprobada; siguiente, el paso 1 (la base), probada en local antes de aplicarla con su «sí».
+- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Fase 1 aprobada. Paso 1 (la base) escrito y probado en local; espera su «sí» para aplicarla.
