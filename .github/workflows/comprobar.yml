@@ -1,0 +1,28 @@
+name: comprobar
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas de la base (Postgres vacío, dos empresas)
+        run: bash pruebas/base.sh
+      - name: Sin borrados en los cambios de la base
+        run: |
+          if grep -nwiE 'delete|truncate|drop' datos/cambios/*.sql | grep -vE ':[0-9]+: *--'; then echo "Hay un borrado"; exit 1; fi
