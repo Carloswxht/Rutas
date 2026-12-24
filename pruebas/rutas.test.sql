@@ -58,9 +58,12 @@ select prueba.es('enlace que no existe', public.marca_publica_rutas('nada')::tex
 select prueba.es('enlace de un bar', public.marca_publica_rutas('bar-x')::text, null);
 reset role; set role authenticated;
 select prueba.soy('ana@prueba.test');
+select prueba.es('manifiesto de la empresa', (select x->>'name' || ' ' || (x->>'start_url') || ' ' || (x->>'theme_color') from public.manifiesto_rutas('ejemplo-a') x), 'Ejemplo A https://rutas.autonomialab.es/?e=ejemplo-a #1d5fbf');
+select prueba.es('manifiesto sin empresa', (select x->>'name' || ' ' || (x->>'start_url') from public.manifiesto_rutas('bar-x') x), 'Rutas https://rutas.autonomialab.es/');
 select prueba.falla('logo de fuera', $$select public.guardar_marca_rutas('{"color":"#1d5fbf","logo":"https://otro.test/logo.png"}')$$, 'LOGO_NO_VALIDO');
 select prueba.falla('logo de la carpeta de otra empresa', format($$select public.guardar_marca_rutas('{"color":"#1d5fbf","logo":"https://dorunbacwnkwdatfscri.supabase.co/storage/v1/object/public/logos-rutas/%s/abcdefgh12.png"}')$$, prueba.g('B')), 'LOGO_NO_VALIDO');
 select prueba.es('logo propio', (public.guardar_marca_rutas(format('{"color":"#ffff00","logo":"https://dorunbacwnkwdatfscri.supabase.co/storage/v1/object/public/logos-rutas/%s/abcdefgh12.png"}', prueba.g('A'))::jsonb)->>'logo' is not null)::text, 'true');
+select prueba.es('el logo es el icono de la app', right(public.manifiesto_rutas('ejemplo-a')->'icons'->0->>'src', 14), 'abcdefgh12.png');
 reset role; set role service_role;
 select prueba.es('correo: amarillo ilegible pasa al color de Rutas', public.marca_correo_rutas(prueba.g('A')::int)->>'fondo', '#163a40');
 select prueba.es('correo: enlace de la empresa', public.marca_correo_rutas(prueba.g('A')::int)->>'entrar', 'https://rutas.autonomialab.es/?e=ejemplo-a');

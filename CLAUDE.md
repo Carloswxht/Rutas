@@ -4,7 +4,7 @@
 
 Las bases comunes están en `PLATAFORMA.md` (copia tal cual de la maestra de `Carloswxht/AutonomIA-Lab`; no se cambia aquí). Si este archivo contradice a `PLATAFORMA.md`, gana `PLATAFORMA.md`. La ficha aprobada por Carlos el 24 dic 2026 está en `docs/ficha.md`: es lo que manda sobre qué es el producto.
 
-- **Al empezar cada sesión:** comparar la versión de `PLATAFORMA.md` (hoy: **26, 19 dic 2026**) con la maestra y leer las entradas nuevas de `docs/fallos-aprendidos.md` de `AutonomIA-Lab`.
+- **Al empezar cada sesión:** comparar la versión de `PLATAFORMA.md` (hoy: **27, 24 dic 2026**) con la maestra y leer las entradas nuevas de `docs/fallos-aprendidos.md` de `AutonomIA-Lab`.
 - **Al terminar cada bloque de trabajo:** actualizar este archivo («Pendiente» y «Dónde lo dejamos»).
 - **Este repositorio es público:** no escribir aquí nombres de clientes posibles, personas, correos ni teléfonos reales. Los ejemplos, siempre inventados.
 
@@ -48,7 +48,7 @@ Comprobado el 24 dic 2026 en `autonomialab-db`, solo leyendo: no hay carpeta `ru
 ## Roles
 Dueño · Encargado (puede haber varios a la vez) · Conductor (solo lo suyo) · Obra (solo pide y ve sus pedidos).
 
-## Qué guarda (carpeta `rutas`, todo con `negocio_id`; escrito y probado en local, sin aplicar aún en Supabase)
+## Qué guarda (carpeta `rutas`, todo con `negocio_id`; aplicada en `autonomialab-db` el 24 dic 2026, huellas iguales a la copia probada)
 | Tabla | Contenido |
 |---|---|
 | `ajustes_rutas` | Nombre, color, logo, límite de «de paso», opciones encendidas |
@@ -78,8 +78,17 @@ Dueño · Encargado (puede haber varios a la vez) · Conductor (solo lo suyo) ·
 - **Dos encargados a la vez:** cada parada lleva `version` y cada furgoneta una `huella` de lo que le queda. Si otro lo cambió antes, la base contesta `CAMBIADO_POR_OTRO` y no pisa nada: la app recarga y lo enseña.
 - **Conductor sin señal:** `marcar_parada_rutas` recibe una clave por pulsación y la hora del móvil. Repetida o tarde no da error: contesta `{ok, codigo, estado}` y la app la quita de su cola. Solo con `REINTENTAR` o sin conexión se manda otra vez.
 - «No he podido» deja el encargo vivo: `reprogramar_viaje_rutas` le pone otra parada. Lo empezado no se cambia (`YA_EMPEZADA`). Lo que quedó sin hacer otros días sale en `atrasadas`.
-- **Logo:** solo se admite un archivo de la carpeta de esa empresa en `logos-rutas`. Falta la Edge Function `subir-logo-rutas` (paso 2), que pregunta a `logo_permiso_rutas`.
+- **Logo:** solo se admite un archivo de la carpeta de esa empresa en `logos-rutas`. Lo sube la Edge Function `subir-logo-rutas` (desplegar con `verify_jwt = false`), que pregunta a `logo_permiso_rutas`.
 - **Pruebas:** `bash pruebas/base.sh` (Postgres local vacío; nunca en Supabase). GitHub las pasa en cada PR con Postgres 17 (`comprobar.yml`).
+
+## La app (paso 2, v0.1)
+- `index.html` (app), `plataforma/` (panel de Carlos), `js/conexion.js` (base y mensajes), `js/ui.js` (piezas, formularios, ventanas y **botón de atrás**), `js/app.js`, `js/plataforma.js`, `sw.js`.
+- **Atrás (bases v27):** cada pantalla (`U.ir`) y cada ventana (`U.abrir`) es un paso del historial. No usar `pushState` fuera de `ui.js`.
+- **Formularios:** `U.formulario` con `borrador` guarda lo escrito en el móvil y lo recupera al recargar.
+- **Sin señal:** se enseña lo último guardado con su aviso. Al salir se borra todo del móvil menos el correo, el enlace y la imagen de la empresa.
+- **Al subir de versión**, cambiar el número en `index.html`, `plataforma/index.html` y `sw.js` (una prueba lo comprueba).
+- `manifiesto_rutas` (base): la app instalada lleva el nombre, el color y el logo de la empresa.
+- **Pruebas:** `bash pruebas/app.sh` (navegador de móvil contra una base local completa; con `CAPTURAS=carpeta` guarda imágenes).
 
 ## Fases (cada una con el «sí» de Carlos)
 1. Viajes, conductores, mapa y varios encargados a la vez. También `marca_publica_rutas`, `marca_correo_rutas`, `es_dueno_rutas`, logo subido por el dueño, `/plataforma/` y pruebas con dos empresas.
@@ -100,7 +109,8 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - F4: la app se pone al día sola, nunca con un formulario a medias. F5: alto de las listas sobre la barra de abajo.
 
 ## Pendiente
-- **Paso 1: aplicar la base en Supabase con el «sí» de Carlos** (y comprobar la huella md5 de las funciones contra la copia probada); después, fusionar su PR.
+- **Paso 2, publicar con el «sí» de Carlos, en este orden:** aplicar `2026-12-24-rutas-manifiesto.sql`, desplegar `subir-logo-rutas`, fusionar el PR. De Carlos, a mano: CNAME `rutas` → `carloswxht.github.io` en DonDominio, GitHub Pages (rama `main`, dominio propio y HTTPS) y `https://rutas.autonomialab.es/**` en las Redirect URLs de Supabase.
+- Al buscar direcciones en el mapa (paso 4): si cambia la dirección de un sitio, su punto se borra y hay que volver a buscarlo.
 - Fase 1 aprobada (Carlos, 24 dic 2026: «Sí»), por pasos, cada uno con su «sí»: 1) base, 2) entrar y ajustes, 3) viajes y conductor, 4) mapa, 5) prueba con 1, 10, 50 y 100 furgonetas.
 - Antes del paso 4: confirmar precios y condiciones de Google Maps para España (sobre todo qué datos deja guardar) y poner el tope.
 - Mirar el registro de marcas y `rutas` en DonDominio.
@@ -114,4 +124,4 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - Ninguno todavía.
 
 ## Dónde lo dejamos (24 dic 2026)
-- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Fase 1 aprobada. Paso 1 (la base) escrito y probado en local; espera su «sí» para aplicarla.
+- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Fase 1 aprobada. Paso 1 (la base) aplicado y fusionado. Paso 2 (entrar, ajustes, logo y plataforma) hecho y probado en local; espera su «sí» para publicarlo.

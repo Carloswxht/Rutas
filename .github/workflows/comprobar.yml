@@ -26,3 +26,24 @@ jobs:
       - name: Sin borrados en los cambios de la base
         run: |
           if grep -nwiE 'delete|truncate|drop' datos/cambios/*.sql | grep -vE ':[0-9]+: *--'; then echo "Hay un borrado"; exit 1; fi
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: La app en un móvil de 390 px (sin señal, lenta, atrás, sesión caducada…)
+        run: bash pruebas/app.sh

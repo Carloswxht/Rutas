@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es" data-version="0.1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutas</title>
+<meta name="description" content="Rutas, de autonomIA Lab: vea dónde va cada furgoneta y ahórrese viajes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#163a40">
+<meta name="apple-mobile-web-app-title" content="Rutas">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icono-192.png">
+<link rel="apple-touch-icon" href="icons/icono-180.png">
+<link rel="stylesheet" href="css/rutas.css?v=0.1">
+</head>
+<body>
+<div class="app" id="vista"><p class="cargando">Cargando…</p></div>
+<div class="velo" id="velo" hidden><div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo"></div></div>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/conexion.js?v=0.1"></script>
+<script src="js/ui.js?v=0.1"></script>
+<script src="js/app.js?v=0.1"></script>
+</body>
+</html>
