@@ -1,6 +1,6 @@
 # PLATAFORMA · las bases de todo el plan de autonomIA Lab
 
-> **Versión de las bases: 26 (19 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`); si la de aquí es más antigua, copiarse la maestra como dice «Cómo se actualiza este archivo» antes de trabajar. Cada cambio en este archivo sube el número.
+> **Versión de las bases: 27 (24 dic 2026).** Al empezar una sesión, comparar este número con la copia maestra (`https://raw.githubusercontent.com/Carloswxht/AutonomIA-Lab/main/PLATAFORMA.md`); si la de aquí es más antigua, copiarse la maestra como dice «Cómo se actualiza este archivo» antes de trabajar. Cada cambio en este archivo sube el número.
 >
 > **Archivo común a todos los repositorios de autonomIA Lab.** Es idéntico en cada uno (`AutonomIA-Lab`, `multibar-platform`, `gymbro`, `SueloPro`, `Sueloslagiralda-web`, `Turnos` y los que vengan). La **copia maestra** está en el repositorio `AutonomIA-Lab` y solo se cambia allí; cada repositorio se copia la maestra él mismo. Lo propio de cada producto va en el `CLAUDE.md` de su repositorio, no aquí.
 
@@ -134,6 +134,15 @@ Revisión del 19 dic (solo leer): MultiBar sube el logo a Supabase Storage (buck
   4. **La limpieza toca solo el código, nunca la base.** Si la base necesita un cambio, va aparte: su `.sql` en `datos/cambios/`, probado antes y con el «sí» de Carlos.
 - Cada limpieza va en su propio PR, solo de orden (sin funciones nuevas), dice qué se quitó y por qué, y espera el «fusiona» de Carlos.
 - Antes de una app o una función grande: una ficha corta (qué hace, pantallas, qué guarda) con el «sí» de Carlos, y se construye de una vez; así hay menos parches.
+
+## Decisiones del 24 dic (Carlos): el botón de atrás funciona como en una app normal (obligatorio en todas las apps)
+Si el cliente da atrás y la app se cierra de golpe o pierde lo que hacía, piensa que está rota. Desde ahora, en todas las apps (app, panel del dueño y `/plataforma/`):
+1. **Atrás vuelve a la pantalla anterior**, en Android (botón o gesto de atrás) y en iPhone (deslizar desde el borde izquierdo). Cada pantalla queda en el historial del navegador (`history.pushState` / `popstate`, o el enrutador de la app), también cuando la dirección no cambia.
+2. **Primero cierra lo que esté abierto encima** (menú, ventana, hoja de abajo, foto ampliada) y solo después cambia de pantalla.
+3. **Nunca se pierde lo que se está haciendo:** con un formulario o una tarea a medias, atrás pregunta «¿Salir sin guardar?» o lo deja guardado en el móvil (bases v22, punto 1, y fallo F1).
+4. **En la pantalla principal, atrás sale de la app** como siempre, sin trucos para retener a la persona. Al recargar o abrir un enlace, la app abre en la pantalla de ese enlace y atrás no lleva a pantallas que no existen.
+5. **Prueba fija (bases v22):** en Chromium a 390 px, entrar en varias pantallas y abrir una ventana, dar atrás varias veces y comprobar que cierra la ventana, vuelve en orden y no pierde nada; repetirlo con la app instalada si se puede.
+- **Cómo se pone en marcha:** como en la v22 y la v24, cada sesión al copiarse estas bases revisa su app contra estos 5 puntos y se lo propone a Carlos en una línea («Atrás v27: en el panel atrás sale de la app. ¿Lo arreglo?»); lo hace con su «sí». Solo toca la app, no la base. Encargo para el `CLAUDE.md` de cada producto: «el botón de atrás funciona como en una app normal (bases v27)».
 
 ## Repositorios, dominios y sesiones
 - `Carloswxht/multibar-platform` → MultiBar, `https://carta.autonomialab.es` (GitHub Pages).
