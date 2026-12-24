@@ -66,7 +66,7 @@ Dueño · Encargado (puede haber varios a la vez) · Conductor (solo lo suyo) ·
 
 ## Cómo funciona
 - Páginas fijas en GitHub Pages, base `autonomialab-db`, entrada con Supabase, como los demás.
-- El servicio de mapas da la ruta y los minutos. Su clave privada, solo como secreto de Supabase. **Falta elegirlo.**
+- El servicio de mapas da la ruta y los minutos. Su clave privada, solo como secreto de Supabase. **Google Maps, con un tope de consultas para no pasar de lo gratis** (Carlos, 24 dic 2026: «la idea es hacer eso gratis»). Según su página de precios, 10.000 consultas gratis al mes de cada tipo básico, para todas las empresas juntas. Si se llega al tope: última ruta guardada y hora estimada. «Ir» solo abre un enlace de Google Maps: gratis y sin clave.
 - **Sin GPS:** los sitios y el camino son reales; la furgoneta se dibuja con «Posición aproximada», según la hora de «Salgo».
 - **Sin IA al empezar.** «De paso» son cuentas.
 - **De 1 a 100 furgonetas:** la misma app, sin tope en el código. Con muchas se agrupan y se filtran; el número manda, porque no hay 100 colores distintos. «De paso» descarta primero las lejanas y consulta el mapa solo para las cercanas. Se prueba con 1, 10, 50 y 100 antes de decir que las admite.
@@ -90,8 +90,8 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - F4: la app se pone al día sola, nunca con un formulario a medias. F5: alto de las listas sobre la barra de abajo.
 
 ## Pendiente
-- «Sí» de Carlos a la fase 1. Hasta entonces, ni base ni código.
-- Elegir el servicio de mapas (precio, condiciones y prueba con direcciones reales).
+- Fase 1 aprobada (Carlos, 24 dic 2026: «Sí»), por pasos, cada uno con su «sí»: 1) base, 2) entrar y ajustes, 3) viajes y conductor, 4) mapa, 5) prueba con 1, 10, 50 y 100 furgonetas.
+- Antes del paso 4: confirmar precios y condiciones de Google Maps para España (sobre todo qué datos deja guardar) y poner el tope.
 - Mirar el registro de marcas y `rutas` en DonDominio.
 - Precio: sin decidir, no inventarlo.
 - Un correo solo puede tener una cuenta en todo autonomIA Lab: quien ya use SueloPro necesitará otro correo aquí.
@@ -103,4 +103,4 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - Ninguno todavía.
 
 ## Dónde lo dejamos (24 dic 2026)
-- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Esperando su «sí».
+- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Fase 1 aprobada; siguiente, el paso 1 (la base), probada en local antes de aplicarla con su «sí».
