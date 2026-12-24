@@ -103,4 +103,4 @@ F1 a F5 leídos el 24 dic 2026. Aún no hay app; se tienen en cuenta desde el pr
 - Ninguno todavía.
 
 ## Dónde lo dejamos (24 dic 2026)
-- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 enseñada a Carlos, esperando su «sí».
+- Repositorio preparado: bases v26, estas notas, la ficha y `.gitignore`. Maqueta de la fase 1 (privada, de Carlos; datos inventados): `https://claude.ai/artifact/GjZdBXAtoa9gwJizuoXznJ`. Esperando su «sí».
